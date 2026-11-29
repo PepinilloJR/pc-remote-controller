@@ -2,7 +2,6 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-
 namespace Controller
 {
 
@@ -46,7 +45,7 @@ namespace Controller
                 if (e.Data.Contains("No such key name"))
                 {
                     // extract the key 
-                    var match = Regex.Match(e.Data, @"'(.+?)'");
+                    Match match = Regex.Match(e.Data, @"'(.+?)'");
 
                     Console.WriteLine("xdotool coudn't find the key " + match.Groups[1].Value + ", you could try to add the keyname to its corresponding keycode on ~/.config/controllerKeyMap");
 

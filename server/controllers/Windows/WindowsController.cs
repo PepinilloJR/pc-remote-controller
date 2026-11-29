@@ -175,8 +175,8 @@ namespace Controller
             float dx = float.Parse(coordinates.Split(":")[1], CultureInfo.InvariantCulture);
             float dy = float.Parse(coordinates.Split(":")[2], CultureInfo.InvariantCulture);
 
-            float Xaceleration = 0.7f;
-            float Yaceleration = 0.6f;
+            float Xaceleration = 0.5f;
+            float Yaceleration = 0.4f;
 
             int vx = (int)(dx * Xaceleration);
             int vy = (int)(dy * Yaceleration);

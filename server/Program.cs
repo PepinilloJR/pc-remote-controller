@@ -69,7 +69,7 @@ namespace main
 
                     if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
                     {
-                        controller = new LinuxController();
+                        controller = new LinuxControllerY();
                     }
                     else
                     {
@@ -87,7 +87,7 @@ namespace main
                         cliente.Dispose();
                         if (controller.getType() == "LinuxController")
                         {
-                            ((LinuxController) controller).Close();
+                           // ((LinuxControllerY) controller).Close();
                         }
 
                     }
@@ -99,9 +99,10 @@ namespace main
                         cliente.Dispose();
                         if (controller.getType() == "LinuxController")
                         {
-                            ((LinuxController) controller).Close();
+                            //((LinuxControllerY) controller).Close();
                         }
 
+                        
                         break;
                     }
                     catch (Exception ex)
@@ -114,7 +115,7 @@ namespace main
                         cliente.Dispose();
                         if (controller.getType() == "LinuxController")
                         {
-                            ((LinuxController) controller).Close();
+                           // ((LinuxController) controller).Close();
                         }
 
                     }
