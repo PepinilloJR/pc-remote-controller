@@ -4,7 +4,7 @@ namespace Controller
     {
         public string getType();
 
-        public void MoveMouse(string direction);
+        //public void MoveMouse(string direction);
 
         public void JoyStickMoveMouse(string coordinates) {}
 

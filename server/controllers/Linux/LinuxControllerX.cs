@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 namespace Controller
 {
 
-    public class LinuxController : IControllerBase
+    public class LinuxControllerX : IControllerBase
     {
 
         public StreamWriter input;
@@ -16,7 +16,7 @@ namespace Controller
         public Process xmodmap;
         public Dictionary<string, string> keyMap = new Dictionary<string, string>();
 
-        public LinuxController()
+        public LinuxControllerX()
         {
             errBuffer = "";
             xdotool = new Process();
