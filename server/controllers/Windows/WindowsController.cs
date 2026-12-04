@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using configuration;
 using Controller;
 using Controller;
 using static Controller.Sys32;
@@ -15,18 +16,11 @@ namespace Controller
     public class WindowsController : IControllerBase
     {
         // windows API imports
-
-        int accelerationCounter;
-        int aceleration;
-        string lastInput;
         string lastInputClick;
 
 
         public WindowsController()
         {
-            accelerationCounter = 0;
-            aceleration = 5;
-            lastInput = "";
             lastInputClick = "";
         }
 
@@ -68,54 +62,6 @@ namespace Controller
 
         }
 
-        public void MoveMouse(string direction)
-        {
-            Sys32.GetCursorPos(out Sys32.POINT pt);
-
-            Console.WriteLine(direction);
-            // probably better to do this from the client
-            if (lastInput.Equals(direction))
-            {
-                accelerationCounter += 1;
-            }
-            else
-            {
-                accelerationCounter = 0;
-                aceleration = 5;
-            }
-            if (accelerationCounter > 5)
-            {
-                aceleration = 10;
-            }
-            if (accelerationCounter > 10)
-            {
-                aceleration = 15;
-            }
-            if (accelerationCounter > 15)
-            {
-                aceleration = 25;
-            }
-            lastInput = direction;
-
-
-            if (direction.Equals("left"))
-            {
-                Sys32.SetCursorPos(pt.x - aceleration, pt.y);
-            }
-            else if (direction.Equals("right"))
-            {
-                Sys32.SetCursorPos(pt.x + aceleration, pt.y);
-            }
-            else if (direction.Equals("down"))
-            {
-                Sys32.SetCursorPos(pt.x, pt.y + aceleration);
-            }
-            else if (direction.Equals("up"))
-            {
-                Sys32.SetCursorPos(pt.x, pt.y - aceleration);
-
-            }
-        }
 
         public void ClickMouse(string button)
         {
@@ -156,7 +102,7 @@ namespace Controller
 
         public void VolumenChange(string vol_dir)
         {
-            // this bifurcation is redundant, but later on will make sense when direct volume control being implemented so idk :b
+            // this bifurcation is redundant 0.5f, but later on will make sense when direct volume control being implemented so idk :b
             if (vol_dir == "vol_up")
             {
                 WriteTextSpecial(vol_dir);
@@ -175,8 +121,8 @@ namespace Controller
             float dx = float.Parse(coordinates.Split(":")[1], CultureInfo.InvariantCulture);
             float dy = float.Parse(coordinates.Split(":")[2], CultureInfo.InvariantCulture);
 
-            float Xaceleration = 0.5f;
-            float Yaceleration = 0.4f;
+            float Xaceleration = Configuration.RemoteConfig.mouseAcceleration;
+            float Yaceleration = Configuration.RemoteConfig.mouseAcceleration;
 
             int vx = (int)(dx * Xaceleration);
             int vy = (int)(dy * Yaceleration);

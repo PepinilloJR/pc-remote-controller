@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
-using Controller;
-using static System.Globalization.CultureInfo;
+using configuration;
 using static System.Globalization.CultureInfo;
 
 namespace Controller
@@ -35,9 +34,9 @@ namespace Controller
             float dx = float.Parse(direction.Split(":")[1], CultureInfo.InvariantCulture);
             float dy = float.Parse(direction.Split(":")[2], CultureInfo.InvariantCulture);
 
-            float Xaceleration = 0.2f;
-            float Yaceleration = 0.1f;
-
+            float Xaceleration = Configuration.RemoteConfig.mouseAcceleration;
+            float Yaceleration = Configuration.RemoteConfig.mouseAcceleration;
+            Console.WriteLine("estoy usando sensibilidad de :" + Configuration.RemoteConfig.mouseAcceleration);
             String ydotoolcmd = "mousemove";
 
             float vx = dx * Xaceleration;
@@ -53,9 +52,9 @@ namespace Controller
             if (keyCodeMapper.TryGetCode(KEY, out keyCode))
             {
                 Console.WriteLine("se encontro el keycode: " + keyCode);
-                string[] keyCodes = { $"{keyCode}:1", $"{keyCode}:0" };
+                string[] keyCodes = [$"{keyCode}:1", $"{keyCode}:0"];
                 ydotoolCommand("key", keyCodes);
-                //ydotoolCommand("key",  $"{keyCode}:0");
+
             }
             else
             {
@@ -67,8 +66,6 @@ namespace Controller
         {
             if (input.Equals("left_click"))
             {
-                //mouse_event(MOUSEEVENTF_LEFTDOWN, (uint)pt.x, (uint)pt.y, 0, 0);
-                //input.Write("mousedown 1\n");
 
                 String[] buttons = ["40"];
                 ydotoolCommand("click", buttons);
@@ -78,28 +75,24 @@ namespace Controller
             {
                 String[] buttons = ["41"];
                 ydotoolCommand("click", buttons);
-                //mouse_event(MOUSEEVENTF_RIGHTDOWN, (uint)pt.x, (uint)pt.y, 0, 0);
-                //input.Write("mousedown 3\n");
+
             }
             else if (input.Equals("right_click_up") && !lastInputClick.Equals("right_click_up"))
             {
                 String[] buttons = ["81"];
                 ydotoolCommand("click", buttons);
-                //mouse_event(MOUSEEVENTF_RIGHTUP, (uint)pt.x, (uint)pt.y, 0, 0);
-                //input.Write("mouseup 3\n");
+
             }
             else if (input.Equals("left_click_up") && !lastInputClick.Equals("left_click_up"))
             {
                 String[] buttons = ["80"];
                 ydotoolCommand("click", buttons);
-                //input.Write("mouseup 1\n");
-                //mouse_event(MOUSEEVENTF_LEFTUP, (uint)pt.x, (uint)pt.y, 0, 0);
+
 
             }
             else if (input.Contains("wheel_up"))
             {
-                //input.Write("click 4\n");
-                //mouse_event(MOUSEEVENTF_WHEEL, 0, 0, 50, 0);
+
                 String[] buttons = ["-w", "0", "1"];
                 ydotoolCommand("mousemove", buttons);
             }
@@ -107,8 +100,7 @@ namespace Controller
             {
                 String[] buttons = ["-w", "--", "0", "-1"];
                 ydotoolCommand("mousemove", buttons);
-                //input.Write("click 5\n");
-                //mouse_event(MOUSEEVENTF_WHEEL, 0, 0, (unchecked((uint)(-120))), 0);
+
             }
             lastInputClick = input;
 

@@ -8,8 +8,10 @@ export function MouseController() {
 
     const intervalRef = useRef(null)
     const clickIntervalRef = useRef(null)
+    const scrollIntervalRef = useRef(null)
     const clickStatus = useRef({})
     const joyStickPos = useRef({x: 0, y: 0})
+    const scrollStatus = useRef("free")
 
     const sendMouseMovement = (message) => {
 
@@ -33,16 +35,32 @@ export function MouseController() {
         intervalRef.current = setTimeout(() => { sendMouseMovement(message) }, 10);
     }
 
+    const sendScroll = (message) => {
+        if (scrollStatus.current === "free"){
+            sendMessage(message)
+            scrollStatus.current = "busy"
+            clearTimeout(scrollIntervalRef.current)
+            scrollIntervalRef.current = setTimeout(() => {scrollStatus.current = "hold"; sendScroll(message);}, 200)
+        } else if (scrollStatus.current === "hold") {
+            sendMessage(message)
+            clearTimeout(scrollIntervalRef.current)
+            scrollIntervalRef.current = setTimeout(() => {sendScroll(message)}, 50)
+        }
+
+    }
+    const stopScroll = () => {
+        clearTimeout(scrollIntervalRef.current)
+        scrollStatus.current = "free"
+    }
+
     const sendMouseClick = (message) => {
 
         const status = {...clickStatus.current}
 
         if (status[message] == "up" || !status[message]) {
-            console.log("hice click")
             sendMessage(message)
             status[message] = "click"
         } else if (status[message] == "hold") {
-            console.log("detecte hold y cambie el status a click")
 
             status[message] = "click"
         }
@@ -62,9 +80,7 @@ export function MouseController() {
 
     const stopMouseClick = (message) => {
         const status = { ...clickStatus.current }
-        console.log("estoy cerrando el click con status: " + status[message])
         if (status[message] !== "hold") {
-            console.log("detecte click y cambie a up")
             clearTimeout(clickIntervalRef.current);
             sendMessage(message + "_up")
             status[message] = 'up'
@@ -93,10 +109,10 @@ export function MouseController() {
 
         <View style={{ ...botoneras.container, top: 650, left: 20, height: 220, width: 60 }}>
             <View style={{ ...botoneras.buttonRow }}>
-                <Pressable style={{ ...botoneras.buttonSeparated, height: 100, width: 60 }} onPressIn={() => sendMouseMovement('wheel_up')} onPressOut={stopMouseMovement}><Text style={botoneras.buttonText}>W_UP</Text></Pressable>
+                <Pressable style={{ ...botoneras.buttonSeparated, height: 100, width: 60 }} onPressIn={() => sendScroll('wheel_up')} onPressOut={stopScroll}><Text style={botoneras.buttonText}>W_UP</Text></Pressable>
             </View>
             <View style={{ ...botoneras.buttonRow }}>
-                <Pressable style={{ ...botoneras.buttonSeparated, height: 100, width: 60 }} onPressIn={() => sendMouseMovement('wheel_down') } onPressOut={stopMouseMovement}><Text style={botoneras.buttonText}>W_DOWN</Text></Pressable>
+                <Pressable style={{ ...botoneras.buttonSeparated, height: 100, width: 60 }} onPressIn={() => sendScroll('wheel_down') } onPressOut={stopScroll}><Text style={botoneras.buttonText}>W_DOWN</Text></Pressable>
             </View>
         </View>
 
@@ -143,25 +159,3 @@ const styles2 = StyleSheet.create({
         height: '100%'
     }
 });
-
-
-/* 
-            <View style={{ ...botoneras.container, top: 80, height: 250 }}>
-
-
-            <View style={{ ...botoneras.buttonRowSeparated, justifyContent: 'center' }}>
-                <Pressable style={botoneras.buttonSeparated} onPressIn={() => sendMouseMovement('up')} onPressOut={stopMouseMovement}><Text style={botoneras.buttonText}>Up</Text></Pressable>
-            </View>
-
-            <View style={{ ...botoneras.buttonRowSeparated }}>
-                <Pressable style={botoneras.buttonSeparated} onPressIn={() => sendMouseMovement('left')} onPressOut={stopMouseMovement}><Text style={botoneras.buttonText}>Left</Text></Pressable>
-                <Pressable style={botoneras.buttonSeparated} onPressIn={() => sendMouseMovement('right')} onPressOut={stopMouseMovement}><Text style={botoneras.buttonText}>Right</Text></Pressable>
-            </View>
-
-            <View style={{ ...botoneras.buttonRowSeparated, justifyContent: 'center' }}>
-                <Pressable style={botoneras.buttonSeparated} onPressIn={() => sendMouseMovement('down')} onPressOut={stopMouseMovement}><Text style={botoneras.buttonText}>Down</Text></Pressable>
-            </View>
-        </View>
-
-
-*/

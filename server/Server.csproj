@@ -1,10 +1,32 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
+  <ItemGroup>
+    <PackageReference Include="Packaging.Targets" Version="0.1.232" PrivateAssets="all" />
+  </ItemGroup>
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <AssemblyName>PCRemoteController</AssemblyName>
+    <PackageId>PCRemoteController</PackageId>
+    <Description>PCRemoteController</Description>
+    <DebDepends>ydotool</DebDepends>
+    <RpmRequires>ydotool</RpmRequires>
+    <InstallPath>/usr/local/bin</InstallPath>
   </PropertyGroup>
 
+
+  <ItemGroup>
+    <!-- 1. Incluye el acceso directo .desktop -->
+    <Content Include="packaging\PCRemoteController.desktop">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+      <LinuxPath>/usr/share/applications/PCRemoteController.desktop</LinuxPath>
+    </Content>
+
+    <!-- 2. Incluye el logo (asegúrate de que coincida con el campo Icon= del .desktop) -->
+    <Content Include="packaging\pcremotecontroller.png">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+      <LinuxPath>/usr/share/icons/hicolor/256x256/apps/pcremotecontroller.png</LinuxPath>
+    </Content>
+  </ItemGroup>
 </Project>

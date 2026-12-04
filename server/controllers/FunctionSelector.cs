@@ -1,3 +1,5 @@
+using configuration;
+
 namespace Controller
 {
     public class FunctionSelector
@@ -48,6 +50,10 @@ namespace Controller
             else if (message.Contains("joystick"))
             {
                 controller.JoyStickMoveMouse(message);
+            }
+            else if (message.Contains("configuration"))
+            {
+                ConfigLoader.changeConfigFile(message);
             }
             else if (message.Contains("Ignore"))
             {

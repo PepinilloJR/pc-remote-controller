@@ -1,5 +1,6 @@
 ﻿
 using Controller;
+using configuration;
 using Reception;
 using ServerController;
 using System.Net.Sockets;
@@ -17,6 +18,7 @@ namespace main
 
             while (true)
             {
+                Configuration.RemoteConfig = ConfigLoader.LoadConfigFile();
                 Console.WriteLine("Welcome to PC-remote-controller.");
 
                 Console.WriteLine("1. Start service");
@@ -85,10 +87,6 @@ namespace main
                         server.Close();
                         cliente.Close();
                         cliente.Dispose();
-                        if (controller.getType() == "LinuxController")
-                        {
-                           // ((LinuxControllerY) controller).Close();
-                        }
 
                     }
                     catch (TaskCanceledException ex)
@@ -97,12 +95,7 @@ namespace main
                         server.Close();
                         cliente.Close();
                         cliente.Dispose();
-                        if (controller.getType() == "LinuxController")
-                        {
-                            //((LinuxControllerY) controller).Close();
-                        }
 
-                        
                         break;
                     }
                     catch (Exception ex)
@@ -113,10 +106,6 @@ namespace main
                         server.Close();
                         cliente.Close();
                         cliente.Dispose();
-                        if (controller.getType() == "LinuxController")
-                        {
-                           // ((LinuxController) controller).Close();
-                        }
 
                     }
 
