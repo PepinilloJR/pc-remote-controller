@@ -18,13 +18,11 @@
 
 
   <ItemGroup>
-    <!-- 1. Incluye el acceso directo .desktop -->
     <Content Include="packaging\PCRemoteController.desktop">
       <CopyToPublishDirectory>Always</CopyToPublishDirectory>
       <LinuxPath>/usr/share/applications/PCRemoteController.desktop</LinuxPath>
     </Content>
 
-    <!-- 2. Incluye el logo (asegúrate de que coincida con el campo Icon= del .desktop) -->
     <Content Include="packaging\pcremotecontroller.png">
       <CopyToPublishDirectory>Always</CopyToPublishDirectory>
       <LinuxPath>/usr/share/icons/hicolor/256x256/apps/pcremotecontroller.png</LinuxPath>
