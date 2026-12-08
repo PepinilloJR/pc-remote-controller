@@ -121,8 +121,8 @@ namespace Controller
             float dx = float.Parse(coordinates.Split(":")[1], CultureInfo.InvariantCulture);
             float dy = float.Parse(coordinates.Split(":")[2], CultureInfo.InvariantCulture);
 
-            float Xaceleration = Configuration.RemoteConfig.mouseAcceleration;
-            float Yaceleration = Configuration.RemoteConfig.mouseAcceleration;
+            float Xaceleration = Configuration.RemoteConfig.mouseacceleration;
+            float Yaceleration = Configuration.RemoteConfig.mouseacceleration;
 
             int vx = (int)(dx * Xaceleration);
             int vy = (int)(dy * Yaceleration);

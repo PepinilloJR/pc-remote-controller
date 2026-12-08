@@ -13,7 +13,7 @@ namespace configuration
     {
 
         public static readonly RemoteConfig defaultConfig = new RemoteConfig(
-            mouseAcceleration: 0.2f
+            mouseacceleration: 0.2f
         );
 
         public static RemoteConfig loadConfigFile()
@@ -76,13 +76,13 @@ namespace configuration
     public struct RemoteConfig
     {
         public RemoteConfig(
-            float mouseAcceleration
+            float mouseacceleration
         )
         {
-            this.mouseAcceleration = mouseAcceleration;
+            this.mouseacceleration = mouseacceleration;
         }
 
-        public float mouseAcceleration { get; set; }
+        public float mouseacceleration { get; set; }
 
     }
 }

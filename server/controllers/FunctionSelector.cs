@@ -53,6 +53,8 @@ namespace Controller
             }
             else if (message.Contains("configuration"))
             {
+                Console.WriteLine("Configuracion nueva recibida: " + message);
+                message = message.Replace("configuration:", "");
                 ConfigLoader.changeConfigFile(message);
             }
             else if (message.Contains("Ignore"))

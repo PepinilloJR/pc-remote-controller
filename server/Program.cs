@@ -18,7 +18,7 @@ namespace main
 
             while (true)
             {
-                Configuration.RemoteConfig = ConfigLoader.LoadConfigFile();
+                Configuration.RemoteConfig = ConfigLoader.loadConfigFile();
                 Console.WriteLine("Welcome to PC-remote-controller.");
 
                 Console.WriteLine("1. Start service");

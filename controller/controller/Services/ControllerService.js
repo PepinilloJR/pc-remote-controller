@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import TcpSocket from 'react-native-tcp-socket';
+import { loadConfig } from './ConfigService';
 
 
 export const sendMessage = (message) => {
@@ -10,6 +11,14 @@ export const sendMessage = (message) => {
   } catch (error) {
     console.error(error)
   }
+}
+
+export async function sendConfig() {
+    console.log("enviando mensaje de configuracion")
+    const json = JSON.stringify(await loadConfig())
+    const message = "configuration:" + json
+    console.log(message)
+    sendMessage(message)
 }
 
 // messages buffer
@@ -34,6 +43,7 @@ export async function startClient(options, setConnected) {
   
   client.on('connect', function () {
     setConnected(true)
+    sendConfig()
     const intervalSender = setInterval(() => {
       const m = messages.pop()
       if (m) {

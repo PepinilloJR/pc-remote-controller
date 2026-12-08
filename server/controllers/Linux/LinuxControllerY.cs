@@ -34,9 +34,9 @@ namespace Controller
             float dx = float.Parse(direction.Split(":")[1], CultureInfo.InvariantCulture);
             float dy = float.Parse(direction.Split(":")[2], CultureInfo.InvariantCulture);
 
-            float Xaceleration = Configuration.RemoteConfig.mouseAcceleration;
-            float Yaceleration = Configuration.RemoteConfig.mouseAcceleration;
-            Console.WriteLine("estoy usando sensibilidad de :" + Configuration.RemoteConfig.mouseAcceleration);
+            float Xaceleration = Configuration.RemoteConfig.mouseacceleration;
+            float Yaceleration = Configuration.RemoteConfig.mouseacceleration;
+            Console.WriteLine("estoy usando sensibilidad de :" + Configuration.RemoteConfig.mouseacceleration);
             String ydotoolcmd = "mousemove";
 
             float vx = dx * Xaceleration;

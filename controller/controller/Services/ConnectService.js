@@ -3,7 +3,7 @@ import { startClient } from './ControllerService';
 import { useRef, useState, useEffect } from 'react';
 import { interfaz } from '../styles/styles';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { loadConfig } from './ConfigService';
+
 export function ConnectMenu({ setConnected }) {
 
     const refTextInput = useRef('')
@@ -32,7 +32,6 @@ export function ConnectMenu({ setConnected }) {
 
             try {
                 startClient(options, setConnected)
-                
                 AsyncStorage.setItem(options.host + ":" + options.port, options.host + ":" + options.port)
             } catch (error) {
                 setErrorText(error.message)
@@ -48,7 +47,8 @@ export function ConnectMenu({ setConnected }) {
             await AsyncStorage.removeItem(serverList[0])
             serverList = await AsyncStorage.getAllKeys()
         }
-        setServers(serverList)
+        const serverListF = serverList.filter((server) => !server.includes("configuration"))
+        setServers(serverListF)
     }   
 
     const clearServers = async () => {
