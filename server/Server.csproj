@@ -10,6 +10,7 @@
     <AssemblyName>PCRemoteController</AssemblyName>
     <PackageId>PCRemoteController</PackageId>
     <Description>PCRemoteController</Description>
+    <SelfContained>true</SelfContained>
     <DebDepends>ydotool</DebDepends>
     <RpmRequires>ydotool</RpmRequires>
     <InstallPath>/usr/local/bin</InstallPath>

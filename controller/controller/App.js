@@ -33,7 +33,7 @@ export default function App() {
             <Feather name="menu" size={50} color="#ffffffff" />
           </TouchableOpacity>
         </View>
-        {setup ?
+        {!setup ?
           <ConnectMenu key={"connectMenu"} setConnected={setConnected}></ConnectMenu>
           :
           <ConfigMenu key={"configMenu"}></ConfigMenu>

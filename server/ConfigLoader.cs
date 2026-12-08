@@ -22,7 +22,7 @@ namespace configuration
 #if DEBUG
             string URL = "packaging/";
 #else
-                string URL = "etc/";
+                string URL = ".config/pcremote";
 #endif
             try
             {
@@ -40,6 +40,13 @@ namespace configuration
                 File.WriteAllText(URL + fileName, fileJson);
                 return defaultConfig;
             }
+            catch (DirectoryNotFoundException ex)
+            {
+                Console.WriteLine("No settings file detected, creating defualt.");
+                string fileJson = JsonSerializer.Serialize<RemoteConfig>(defaultConfig);
+                File.WriteAllText(URL + fileName, fileJson);
+                return defaultConfig;
+            }
 
 
         }
@@ -50,7 +57,7 @@ namespace configuration
 #if DEBUG
             string URL = "packaging/";
 #else
-                string URL = "etc/";
+                string URL = ".config/pcremote";
 #endif
 
             RemoteConfig remoteSetttings;

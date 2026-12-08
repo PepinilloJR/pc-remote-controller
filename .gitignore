@@ -4,3 +4,4 @@ server/obj/
 server/Debug/
 server/archPackaging/
 server/packaging/
+server/obj/**

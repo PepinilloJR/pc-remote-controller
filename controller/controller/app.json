@@ -36,6 +36,9 @@
         "projectId": "d23f27a9-f9b4-4d8e-ba16-fea2ddac5e30"
       }
     },
-    "owner": "pepinillojr"
+    "owner": "pepinillojr",
+    "plugins": [
+      "expo-font"
+    ]
   }
 }
