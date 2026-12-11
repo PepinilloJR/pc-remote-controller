@@ -1,9 +1,10 @@
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 
 namespace configuration
 {
-
     public static class Configuration
     {
         static public RemoteConfig RemoteConfig;
@@ -11,6 +12,22 @@ namespace configuration
 
     public class ConfigLoader
     {
+        public static string getDefaultConfigFilePath([CallerFilePath] string debugPath = "")
+        {
+            string fileName = "pcRemoteConfig.json";
+            string URL = String.Empty;
+#if DEBUG
+            debugPath = debugPath.Replace("/ConfigLoader.cs", "");
+            URL = debugPath + "/packaging/";
+#else
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux)) {
+                URL = ".config/pcremote";
+            } else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) {
+                URL = Environment.SpecialFolder.CommonDocuments.ToString() + "/pcremote";
+            }
+#endif
+            return URL + fileName;
+        }
 
         public static readonly RemoteConfig defaultConfig = new RemoteConfig(
             mouseacceleration: 0.2f
@@ -18,15 +35,10 @@ namespace configuration
 
         public static RemoteConfig loadConfigFile()
         {
-            string fileName = "pcRemoteConfig.json";
-#if DEBUG
-            string URL = "packaging/";
-#else
-                string URL = ".config/pcremote";
-#endif
+            string URL = getDefaultConfigFilePath();
             try
             {
-                string fileJson = File.ReadAllText(URL + fileName);
+                string fileJson = File.ReadAllText(URL);
                 RemoteConfig remoteConfig = JsonSerializer.Deserialize<RemoteConfig>(fileJson);
 
                 Console.WriteLine(fileJson);
@@ -37,35 +49,28 @@ namespace configuration
             {
                 Console.WriteLine("No settings file detected, creating defualt.");
                 string fileJson = JsonSerializer.Serialize<RemoteConfig>(defaultConfig);
-                File.WriteAllText(URL + fileName, fileJson);
+                File.WriteAllText(URL, fileJson);
                 return defaultConfig;
             }
             catch (DirectoryNotFoundException ex)
             {
                 Console.WriteLine("No settings file detected, creating defualt.");
                 string fileJson = JsonSerializer.Serialize<RemoteConfig>(defaultConfig);
-                File.WriteAllText(URL + fileName, fileJson);
+                File.WriteAllText(URL, fileJson);
                 return defaultConfig;
             }
-
-
         }
 
         public static void changeConfigFile(String configString)
         {
-            string fileName = "pcRemoteConfig.json";
-#if DEBUG
-            string URL = "packaging/";
-#else
-                string URL = ".config/pcremote";
-#endif
+            string URL = getDefaultConfigFilePath();
 
             RemoteConfig remoteSetttings;
 
             try
             {
                 remoteSetttings = JsonSerializer.Deserialize<RemoteConfig>(configString);
-                File.WriteAllText(URL + fileName, configString);
+                File.WriteAllText(URL, configString);
                 Configuration.RemoteConfig = remoteSetttings;
             }
             catch (JsonException ex)
@@ -75,9 +80,7 @@ namespace configuration
                 remoteSetttings = loadConfigFile();
                 Configuration.RemoteConfig = remoteSetttings;
             }
-
         }
-
     }
 
     public struct RemoteConfig
@@ -90,7 +93,6 @@ namespace configuration
         }
 
         public float mouseacceleration { get; set; }
-
     }
 }
 
