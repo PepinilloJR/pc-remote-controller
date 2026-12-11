@@ -17,6 +17,7 @@ namespace configuration
             string fileName = "pcRemoteConfig.json";
             string URL = String.Empty;
 #if DEBUG
+            debugPath = debugPath.Replace("\\ConfigLoader.cs", "");
             debugPath = debugPath.Replace("/ConfigLoader.cs", "");
             URL = debugPath + "/packaging/";
 #else
